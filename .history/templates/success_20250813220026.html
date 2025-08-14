@@ -1,0 +1,34 @@
+<html>
+  <head>
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/success.css') }}">
+
+  </head>
+  <body>
+    <div class="card">
+    <h2>Processing Results</h2>
+    <table class="message-table">
+        <thead>
+            <tr>
+                <th>Status</th>
+                <th>Message</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for message in messages %}
+                <tr>
+                    <td class="{% if 'saved' in message %}success{% elif 'skipped' in message %}warning{% else %}error{% endif %}">
+                        {% if 'saved' in message %}Success
+                        {% elif 'skipped' in message %}Warning
+                        {% else %}Error{% endif %}
+                    </td>
+                    <td>{{ message }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <a href="/" class="back-button">Upload Another PDF</a>
+</div>
+
+  </body>
+  </html>

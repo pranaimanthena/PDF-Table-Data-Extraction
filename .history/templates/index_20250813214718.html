@@ -1,0 +1,24 @@
+<!-- Clean table-only version -->
+<form method="post" enctype="multipart/form-data" action="/upload">
+    <div class="form-group">
+        <label for="pdf">Select PDF File</label>
+        <input type="file" name="pdf" id="pdf" accept=".pdf" required>
+    </div>
+    <div class="form-group">
+        <label for="db_url">Database URL</label>
+        <input type="text" name="db_url" id="db_url" placeholder="e.g., http://localhost:8529" required>
+    </div>
+    <div class="form-group">
+        <label for="db_name">Database Name</label>
+        <input type="text" name="db_name" id="db_name" placeholder="e.g., test_db" required>
+    </div>
+    <div class="form-group">
+        <label for="username">Username</label>
+        <input type="text" name="username" id="username" placeholder="e.g., root" required>
+    </div>
+    <div class="form-group">
+        <label for="password">Password (optional)</label>
+        <input type="password" name="password" id="password" placeholder="Enter password if required">
+    </div>
+    <button type="submit">Upload and Extract Tables</button>
+</form>

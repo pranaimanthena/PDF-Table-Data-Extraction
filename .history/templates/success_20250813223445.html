@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Extraction Results</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>✅ Processing Results</h1>
+        <table>
+            <thead>
+                <tr>
+                    <th>Status</th>
+                    <th>Message</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for message in messages %}
+                    <tr>
+                        <td class="{% if 'saved' in message %}success{% elif 'skipped' in message %}warning{% else %}error{% endif %}">
+                            {% if 'saved' in message %}Success
+                            {% elif 'skipped' in message %}Warning
+                            {% else %}Error{% endif %}
+                        </td>
+                        <td>{{ message }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <a href="/" class="btn">⬅ Upload Another PDF</a>
+    </div>
+</body>
+</html>

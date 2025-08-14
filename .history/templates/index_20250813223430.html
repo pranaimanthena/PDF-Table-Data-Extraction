@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PDF Table Extraction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>📄 PDF Table Extraction</h1>
+        <form action="/upload" method="post" enctype="multipart/form-data">
+            <div class="form-group">
+                <label>Upload PDF:</label>
+                <input type="file" name="pdf" required>
+            </div>
+            <div class="form-group">
+                <label>ArangoDB URL:</label>
+                <input type="text" name="db_url" placeholder="http://localhost:8529" required>
+            </div>
+            <div class="form-group">
+                <label>Database Name:</label>
+                <input type="text" name="db_name" required>
+            </div>
+            <div class="form-group">
+                <label>Username:</label>
+                <input type="text" name="username" required>
+            </div>
+            <div class="form-group">
+                <label>Password:</label>
+                <input type="password" name="password">
+            </div>
+            <button type="submit" class="btn">Extract Tables</button>
+        </form>
+    </div>
+</body>
+</html>
+
